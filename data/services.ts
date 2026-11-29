@@ -10,7 +10,43 @@ export type Service = {
   heroImage: string;
   /** Ruang lingkup umum, diturunkan dari deskripsi layanan pada brief */
   scope: string[];
+  /** Rincian layanan (opsional) — ditampilkan sebagai kartu pada halaman detail layanan */
+  details?: ServiceDetail[];
 };
+
+export type ServiceDetail = {
+  title: string;
+  description: string;
+};
+
+/**
+ * Layanan survei & pendampingan di bawah Management.
+ * Dipakai bersama oleh halaman layanan, slide hero, dan portofolio.
+ * Deskripsi bersifat umum (penjelasan jenis layanan) — sesuaikan dengan
+ * redaksi resmi perusahaan bila diperlukan.
+ */
+export const managementDetails: ServiceDetail[] = [
+  {
+    title: "Survei Pasar",
+    description:
+      "Pengumpulan dan analisis data tentang permintaan, pesaing, dan perilaku konsumen sebagai dasar pengambilan keputusan usaha maupun pengembangan kawasan.",
+  },
+  {
+    title: "Survei Pariwisata",
+    description:
+      "Kajian potensi daya tarik wisata, profil dan preferensi wisatawan, serta kondisi fasilitas untuk mendukung perencanaan dan pengembangan destinasi.",
+  },
+  {
+    title: "Asesmen",
+    description:
+      "Penilaian sistematis terhadap kondisi, kapasitas, atau kinerja suatu program, organisasi, maupun kawasan, disertai rekomendasi perbaikan.",
+  },
+  {
+    title: "Pendampingan UMKM",
+    description:
+      "Pendampingan bagi pelaku usaha mikro, kecil, dan menengah untuk memperkuat pengelolaan usaha, pemasaran, dan pengembangan usahanya.",
+  },
+];
 
 export const services: Service[] = [
   {
@@ -52,9 +88,18 @@ export const services: Service[] = [
     id: "management",
     slug: "management",
     name: "Management",
-    summary: "Manajemen proyek dan kajian strategis.",
+    summary: "Manajemen proyek, kajian strategis, survei, asesmen, dan pendampingan UMKM.",
     heroImage: "/images/hero/management.webp",
-    scope: ["Manajemen proyek", "Kajian strategis"],
+    scope: [
+      "Manajemen proyek",
+      "Kajian strategis",
+      "Survei pasar",
+      "Survei pariwisata",
+      "Asesmen",
+      "Pendampingan UMKM",
+      "Layanan manajemen lainnya sesuai kebutuhan",
+    ],
+    details: managementDetails,
   },
 ];
 
