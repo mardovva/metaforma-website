@@ -1,1 +1,1 @@
-# PT. Metaforma Consultans — Website
+© 2026 PT. Metaforma Consultans.
