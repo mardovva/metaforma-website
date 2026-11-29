@@ -13,7 +13,10 @@ import { ServiceIcon } from "@/components/ui/service-icon";
 import { ButtonLink } from "@/components/ui/button-link";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
 
+/** Urutan section di beranda (atas ke bawah) yang dipantau untuk menandai menu aktif. */
 const OBSERVED_SECTIONS = ["beranda", "tentang", "layanan", "portofolio", "mengapa", "cta", "kontak"];
+/** Section dianggap aktif setelah bagian atasnya melewati garis ini (fraksi tinggi layar dari atas). */
+const SPY_LINE = 0.45;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -31,22 +34,34 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-spy untuk indikator menu aktif (homepage)
+  // Scroll-spy untuk indikator menu aktif (homepage).
+  // Dihitung dari posisi scroll, bukan IntersectionObserver: footer (#kontak) pendek sehingga di
+  // dasar halaman tidak pernah mencapai garis tengah layar dan menu "Kontak" tidak ikut aktif.
   useEffect(() => {
     if (!isHome) return;
-    const targets = OBSERVED_SECTIONS.map((id) => document.getElementById(id)).filter(
+    const sections = OBSERVED_SECTIONS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => !!el,
     );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
-    );
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
+    const update = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection("kontak");
+        return;
+      }
+      const line = window.innerHeight * SPY_LINE;
+      let current = sections[0]?.id ?? "beranda";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section.id;
+      }
+      setActiveSection(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [isHome]);
 
   // Tutup menu mobile saat pindah halaman
