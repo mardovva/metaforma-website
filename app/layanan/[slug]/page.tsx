@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { getService, services } from "@/data/services";
-import { projects } from "@/data/portfolio";
+import { projectsForCategory } from "@/data/portfolio";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageHeader } from "@/components/ui/page-header";
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: `${service.name} — Layanan`,
     description: `${service.summary} Layanan ${service.name} dari ${site.name}.`,
-    alternates: { canonical: `/layanan/${service.slug}` },
-  };
+    path: `/layanan/${service.slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
@@ -36,7 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const service = getService(slug);
   if (!service) notFound();
 
-  const related = projects.filter((p) => p.category === service.id).slice(0, 6);
+  const related = projectsForCategory(service.id).slice(0, 6);
   const others = services.filter((s) => s.id !== service.id);
 
   return (
@@ -100,36 +101,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </Container>
       </section>
 
-      {service.details && (
-        <section className="bg-sky-soft py-16 lg:py-24">
-          <Container>
-            <Reveal>
-              <SectionLabel>Rincian Layanan</SectionLabel>
-              <h2 className="mt-5 max-w-2xl text-[1.8rem] font-bold leading-tight tracking-tight text-navy-900 sm:text-[2.2rem]">
-                Survei, asesmen, dan pendampingan
-              </h2>
-            </Reveal>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-              {service.details.map((d, i) => (
-                <li key={d.title}>
-                  <Reveal delay={i * 0.06} className="h-full">
-                    <article className="h-full rounded-[4px] border border-sky-line bg-white p-7">
-                      <h3 className="text-lg font-bold text-navy-900">{d.title}</h3>
-                      <p className="mt-3 text-[15px] leading-relaxed text-muted">{d.description}</p>
-                    </article>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-[14.5px] text-muted">
-              Layanan manajemen lainnya tersedia sesuai kebutuhan proyek — silakan konsultasikan dengan kami.
-            </p>
-          </Container>
-        </section>
-      )}
-
       {related.length > 0 && (
-        <section className={service.details ? "bg-white py-16 lg:py-24" : "bg-sky-soft py-16 lg:py-24"}>
+        <section className="bg-sky-soft py-16 lg:py-24">
           <Container>
             <Reveal>
               <SectionLabel>Portofolio</SectionLabel>
@@ -143,11 +116,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   <ProjectCard
                     project={project}
                     href={`/portofolio?proyek=${project.slug}`}
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   />
                 </li>
               ))}
             </ul>
+            <div className="mt-10">
+              <ButtonLink href={`/portofolio?kategori=${service.id}#semua-proyek`} variant="outline">
+                Lihat Semua Proyek {service.name}
+              </ButtonLink>
+            </div>
           </Container>
         </section>
       )}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/data/site";
+import { ogImage } from "@/lib/metadata";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
@@ -21,7 +22,7 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: site.name,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -38,23 +39,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
+    title: site.name,
     description: site.description,
     url: "/",
-    images: [
-      {
-        url: "/images/hero/main.webp",
-        width: 1672,
-        height: 941,
-        alt: "PT. Metaforma Consultans — jembatan dan kota yang terencana",
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
+    title: site.name,
     description: site.description,
-    images: ["/images/hero/main.webp"],
+    images: [ogImage.url],
   },
   alternates: { canonical: "/" },
 };
@@ -73,12 +67,12 @@ const jsonLd = {
   url: site.url,
   logo: `${site.url}/images/logo/logo-horizontal.png`,
   email: site.contact.email,
-  telephone: "+6281214086973",
+  telephone: site.contact.telephone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Ruko Madani Regency, Jl. Cijambe No. 12, Pasir Endah, Ujungberung",
-    addressLocality: "Kota Bandung",
-    postalCode: "40619",
+    streetAddress: site.contact.addressParts.street,
+    addressLocality: site.contact.addressParts.city,
+    postalCode: site.contact.addressParts.postalCode,
     addressCountry: "ID",
   },
   sameAs: [site.contact.instagramUrl],

@@ -8,45 +8,12 @@ export type Service = {
   summary: string;
   /** Ikon ditentukan di components/ui/service-icon.tsx berdasarkan id */
   heroImage: string;
-  /** Ruang lingkup umum, diturunkan dari deskripsi layanan pada brief */
+  /**
+   * Ruang lingkup layanan. Diturunkan dari jenis pekerjaan yang tercatat pada dokumen
+   * pengalaman perusahaan (2016–2025) dan tambahan dari klien (survei, asesmen, pendampingan UMKM).
+   */
   scope: string[];
-  /** Rincian layanan (opsional) — ditampilkan sebagai kartu pada halaman detail layanan */
-  details?: ServiceDetail[];
 };
-
-export type ServiceDetail = {
-  title: string;
-  description: string;
-};
-
-/**
- * Layanan survei & pendampingan di bawah Management.
- * Dipakai bersama oleh halaman layanan, slide hero, dan portofolio.
- * Deskripsi bersifat umum (penjelasan jenis layanan) — sesuaikan dengan
- * redaksi resmi perusahaan bila diperlukan.
- */
-export const managementDetails: ServiceDetail[] = [
-  {
-    title: "Survei Pasar",
-    description:
-      "Pengumpulan dan analisis data tentang permintaan, pesaing, dan perilaku konsumen sebagai dasar pengambilan keputusan usaha maupun pengembangan kawasan.",
-  },
-  {
-    title: "Survei Pariwisata",
-    description:
-      "Kajian potensi daya tarik wisata, profil dan preferensi wisatawan, serta kondisi fasilitas untuk mendukung perencanaan dan pengembangan destinasi.",
-  },
-  {
-    title: "Asesmen",
-    description:
-      "Penilaian sistematis terhadap kondisi, kapasitas, atau kinerja suatu program, organisasi, maupun kawasan, disertai rekomendasi perbaikan.",
-  },
-  {
-    title: "Pendampingan UMKM",
-    description:
-      "Pendampingan bagi pelaku usaha mikro, kecil, dan menengah untuk memperkuat pengelolaan usaha, pemasaran, dan pengembangan usahanya.",
-  },
-];
 
 export const services: Service[] = [
   {
@@ -56,9 +23,15 @@ export const services: Service[] = [
     summary: "Perencanaan wilayah, tata ruang, dan pengembangan kawasan.",
     heroImage: "/images/hero/planning.webp",
     scope: [
-      "Perencanaan wilayah",
-      "Perencanaan tata ruang",
-      "Pengembangan kawasan",
+      "Rencana Tata Ruang Wilayah (RTRW) dan peninjauan kembalinya",
+      "Rencana Detail Tata Ruang (RDTR) dan peraturan zonasi",
+      "Kajian Lingkungan Hidup Strategis (KLHS)",
+      "Masterplan dan rencana induk kawasan",
+      "Rencana tata ruang kawasan strategis",
+      "Perencanaan kawasan permukiman (RP3KP dan Community Action Plan)",
+      "Penetapan dan penegasan batas wilayah",
+      "Pengendalian pemanfaatan ruang",
+      "Rencana zonasi wilayah pesisir dan pulau-pulau kecil",
     ],
   },
   {
@@ -66,11 +39,14 @@ export const services: Service[] = [
     slug: "design",
     name: "Design",
     summary: "Perancangan teknis dan desain infrastruktur serta bangunan.",
-    heroImage: "/images/hero/main.webp",
+    heroImage: "/images/hero/design.webp",
     scope: [
-      "Perancangan teknis",
-      "Desain infrastruktur",
-      "Desain bangunan",
+      "Perencanaan teknis detail (Detail Engineering Design / DED)",
+      "Rencana Tata Bangunan dan Lingkungan (RTBL)",
+      "Perencanaan gedung dan bangunan, termasuk rehabilitasi",
+      "Perencanaan landscape dan ruang terbuka publik",
+      "Perancangan koridor jalan dan penataan kawasan",
+      "DED sarana air minum, air limbah, dan permukiman",
     ],
   },
   {
@@ -80,8 +56,14 @@ export const services: Service[] = [
     summary: "Rekayasa teknik untuk infrastruktur dan lingkungan.",
     heroImage: "/images/hero/engineering.webp",
     scope: [
-      "Rekayasa teknik infrastruktur",
-      "Rekayasa teknik lingkungan",
+      "Studi kelayakan (feasibility study)",
+      "Sistem penyediaan air minum (SPAM)",
+      "Air limbah domestik, sanitasi, dan persampahan",
+      "Drainase dan penanganan banjir",
+      "Sumber daya air: irigasi, embung, sungai, dan pantai",
+      "Jalan, jembatan, dan transportasi",
+      "Survei pengukuran topografi, batimetri, dan pemetaan",
+      "Inventarisasi dan mitigasi risiko bencana",
     ],
   },
   {
@@ -97,14 +79,16 @@ export const services: Service[] = [
       "Survei pariwisata",
       "Asesmen",
       "Pendampingan UMKM",
+      "Perencanaan pengadaan tanah dan survei sosial ekonomi",
+      "Survei indeks dan persepsi masyarakat",
+      "Kajian daya saing daerah dan pengembangan ekonomi",
+      "Evaluasi dan penilaian lingkungan hidup",
+      "Naskah akademik dan kajian regulasi",
+      "Bimbingan teknis dan pelatihan",
+      "Kajian risiko bencana dan rencana kontinjensi",
       "Layanan manajemen lainnya sesuai kebutuhan",
     ],
-    details: managementDetails,
   },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-export const serviceLabel: Record<ServiceId, string> = Object.fromEntries(
-  services.map((s) => [s.id, s.name]),
-) as Record<ServiceId, string>;

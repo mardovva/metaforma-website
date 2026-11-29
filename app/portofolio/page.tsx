@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
-import { Info } from "lucide-react";
-import { hasDummyProjects } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/metadata";
+import { featuredProjects, projects, projectYears } from "@/data/portfolio";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel } from "@/components/ui/section-label";
 import { PortfolioBrowser } from "@/components/portfolio/portfolio-browser";
+import { ProjectCard } from "@/components/portfolio/project-card";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Portofolio",
   description:
     "Rekam jejak pekerjaan PT. Metaforma Consultans dalam perencanaan, desain, rekayasa teknik, dan manajemen proyek.",
-  alternates: { canonical: "/portofolio" },
-};
+  path: "/portofolio",
+});
 
 export default function PortfolioPage() {
   return (
@@ -26,7 +26,30 @@ export default function PortfolioPage() {
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Portofolio" }]}
       />
 
-      <section className="bg-white py-16 lg:py-24">
+      {featuredProjects.length > 0 && (
+        <section aria-labelledby="proyek-pilihan" className="bg-sky-soft py-16 lg:py-24">
+          <Container>
+            <Reveal>
+              <SectionLabel>Proyek Pilihan</SectionLabel>
+              <h2
+                id="proyek-pilihan"
+                className="mt-5 text-[1.8rem] font-bold leading-tight tracking-tight text-navy-900 sm:text-[2.2rem]"
+              >
+                Beberapa Proyek Kami
+              </h2>
+            </Reveal>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredProjects.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} href={`/portofolio?proyek=${project.slug}`} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      <section id="semua-proyek" className="scroll-mt-20 bg-white py-16 lg:py-24">
         <Container>
           <Reveal>
             <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,30rem)] lg:items-end lg:gap-16">
@@ -37,19 +60,10 @@ export default function PortfolioPage() {
                 </h2>
               </div>
               <p className="text-[15px] leading-relaxed text-muted">
-                Jelajahi proyek berdasarkan kategori layanan: perencanaan, desain, rekayasa teknik, dan manajemen.
+                Jelajahi {projects.length} proyek tahun {projectYears[projectYears.length - 1]}–{projectYears[0]} berdasarkan
+                kategori layanan, tahun, dan lokasi.
               </p>
             </div>
-
-            {hasDummyProjects && (
-              <p className="mt-8 flex items-start gap-3 rounded-[4px] border border-brand-200 bg-brand-50 p-4 text-[13.5px] leading-relaxed text-navy-800">
-                <Info className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-600" aria-hidden />
-                <span>
-                  Proyek yang ditampilkan saat ini adalah <strong>data contoh (placeholder)</strong> dan bukan
-                  proyek nyata PT. Metaforma Consultans. Data akan diganti dengan proyek asli.
-                </span>
-              </p>
-            )}
           </Reveal>
 
           <div className="mt-10">

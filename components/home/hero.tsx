@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown } from "lucide-react";
@@ -79,9 +80,7 @@ export function Hero() {
       aria-label="Layanan PT. Metaforma Consultans"
       className="relative isolate h-svh min-h-[620px] w-full overflow-hidden bg-navy-950 text-white"
     >
-      <h1 className="sr-only">
-        {site.name} — {site.tagline}
-      </h1>
+      <h1 className="sr-only">{site.name}</h1>
 
       {/* Background slides */}
       <div className="absolute inset-0">
@@ -163,6 +162,31 @@ export function Hero() {
             >
               {active.description}
             </motion.p>
+            {active.href && (
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: reduce ? 0 : 20 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+                }}
+                className="mt-7 md:mt-9"
+              >
+                <Link
+                  href={active.href}
+                  aria-label={`Pelajari layanan ${active.navLabel}`}
+                  className="group inline-flex items-center gap-4 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white outline-offset-8 md:text-[13.5px]"
+                >
+                  Pelajari lebih lanjut
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 44 12"
+                    className="h-3 w-11 overflow-visible transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                  >
+                    <line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M32 0.5 L44 6 L32 11.5 Z" fill="currentColor" />
+                  </svg>
+                </Link>
+              </motion.div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

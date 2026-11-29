@@ -5,6 +5,8 @@ export type HeroSlide = {
   /** Teks pada navigasi bawah */
   navLabel: string;
   description: string;
+  /** Tautan "Learn more" di bawah deskripsi (opsional) */
+  href?: string;
   image: string;
   alt: string;
   /** object-position untuk layar lebar & layar kecil agar bagian penting tetap terlihat */
@@ -12,7 +14,7 @@ export type HeroSlide = {
   positionMobile: string;
 };
 
-export const HERO_INTERVAL_MS = 6500;
+export const HERO_INTERVAL_MS = 4500;
 
 export const heroSlides: HeroSlide[] = [
   {
@@ -31,6 +33,7 @@ export const heroSlides: HeroSlide[] = [
     label: "PLANNING",
     navLabel: "Planning",
     description: "Perencanaan wilayah, tata ruang, dan pengembangan kawasan.",
+    href: "/layanan/planning",
     image: "/images/hero/planning.webp",
     alt: "Pandangan udara kawasan perkotaan hijau yang terencana",
     position: "50% 50%",
@@ -41,6 +44,7 @@ export const heroSlides: HeroSlide[] = [
     label: "DESIGN",
     navLabel: "Design",
     description: "Perancangan teknis dan desain infrastruktur serta bangunan.",
+    href: "/layanan/design",
     image: "/images/hero/design.webp",
     alt: "Siluet profesional di ruang kaca dengan panorama kota",
     position: "60% 50%",
@@ -51,6 +55,7 @@ export const heroSlides: HeroSlide[] = [
     label: "ENGINEERING",
     navLabel: "Engineering",
     description: "Rekayasa teknik untuk infrastruktur dan lingkungan.",
+    href: "/layanan/engineering",
     image: "/images/hero/engineering.webp",
     alt: "Insinyur membaca gambar teknik di lokasi konstruksi",
     position: "58% 40%",
@@ -61,6 +66,7 @@ export const heroSlides: HeroSlide[] = [
     label: "MANAGEMENT",
     navLabel: "Management",
     description: "Manajemen proyek dan kajian strategis.",
+    href: "/layanan/management",
     image: "/images/hero/management.webp",
     alt: "Tim profesional berdiskusi di sekitar meja kerja",
     position: "60% 50%",

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { featuredProjects } from "@/data/portfolio";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
@@ -72,18 +72,12 @@ export function PortfolioPreview() {
                 <ul
                   ref={scroller}
                   onScroll={update}
-                  aria-label="Contoh portofolio"
+                  aria-label="Proyek pilihan"
                   className="bleed-right no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 pr-[var(--pad)]"
                 >
-                  {projects.map((project, i) => (
+                  {featuredProjects.map((project) => (
                     <li key={project.slug} className="w-[78vw] shrink-0 snap-start sm:w-[320px]">
-                      <ProjectCard
-                        project={project}
-                        href={`/portofolio?proyek=${project.slug}`}
-                        priority={false}
-                        sizes="(min-width: 640px) 320px, 78vw"
-                        className={i === 0 ? "" : ""}
-                      />
+                      <ProjectCard project={project} href={`/portofolio?proyek=${project.slug}`} />
                     </li>
                   ))}
                 </ul>

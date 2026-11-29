@@ -22,12 +22,10 @@ npm run typecheck
 | Keunggulan (Mengapa Memilih Metaforma) | `data/values.ts` |
 | **Portofolio** | `data/portfolio.ts` |
 
-### Mengganti data portofolio dummy dengan proyek asli
-1. Simpan foto proyek di `public/images/portfolio/`.
-2. Edit/tambah objek pada array `projects` di `data/portfolio.ts`.
-3. Hapus `isDummy: true` pada proyek asli. Label "Data Contoh" dan catatan placeholder akan hilang otomatis.
+### Data portofolio
+`data/portfolio.ts` berisi 597 proyek dari dokumen "Pengalaman PT. Metaforma Consultans" (2016–2025), hanya yang aman dipublikasikan: nama pekerjaan sesuai dokumen, lokasi, tahun, kategori (Planning, Design, Engineering, Management, atau Lainnya). Nama pemberi tugas, nomor dan nilai kontrak tidak dimasukkan. Belum ada foto proyek, jadi kartu memakai ikon kategori.
 
-Seluruh entri saat ini adalah **data contoh** dan bukan proyek nyata Metaforma.
+Menambah proyek baru: tambahkan satu objek di array `projects` (urut terbaru lebih dulu). Isi `summary` hanya bila informasinya pasti, dan beri `featured: true` untuk proyek pilihan. Komponen tidak perlu diubah.
 
 ## Aset
 - Foto hero: `public/images/hero/*.webp` (dioptimasi dari gambar asli).
