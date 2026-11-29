@@ -77,11 +77,16 @@ export function Navbar() {
     return item.sectionId === activeSection;
   };
 
+  // Kembali ke puncak beranda sekaligus membersihkan hash (#tentang, dst.) dari URL.
+  const goTop = (e: React.MouseEvent) => {
+    if (!isHome) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   const handleClick = (item: NavItem) => (e: React.MouseEvent) => {
-    if (item.href === "/" && isHome) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    }
+    if (item.href === "/") goTop(e);
     setMobileOpen(false);
   };
 
@@ -96,7 +101,7 @@ export function Navbar() {
         )}
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-6 lg:h-20">
-          <Link href="/" aria-label={`${site.name} — Beranda`} className="relative shrink-0">
+          <Link href="/" onClick={goTop} aria-label={`${site.name} — Beranda`} className="relative shrink-0">
             {/* Logo asli (latar terang) */}
             <Image
               src="/images/logo/logo-horizontal.png"
@@ -238,7 +243,7 @@ export function Navbar() {
             </div>
 
             <div className="container-x flex h-[68px] shrink-0 items-center justify-between">
-              <Link href="/" onClick={() => setMobileOpen(false)} aria-label={`${site.name} — Beranda`}>
+              <Link href="/" onClick={(e) => { goTop(e); setMobileOpen(false); }} aria-label={`${site.name} — Beranda`}>
                 <Image
                   src="/images/logo/logo-horizontal.png"
                   alt={site.name}
