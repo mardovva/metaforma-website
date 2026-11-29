@@ -6,24 +6,22 @@ const address =
   "Ruko Madani Regency, Jl. Cijambe No. 12, Pasir Endah, Ujungberung, Kota Bandung, 40619";
 
 export const site = {
-  name: "PT Metaforma Consultants",
+  name: "PT. Metaforma Consultans",
   shortName: "Metaforma",
-  slogan: "Building a More Sustainable Future",
-  tagline: "Planning, Design, Engineering and Management",
+  tagline: "Konsultansi Multidisiplin",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://id-metaforma.com",
   description:
-    "PT Metaforma Consultants adalah perusahaan jasa konsultansi multidisiplin di bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
+    "PT. Metaforma Consultans adalah perusahaan jasa konsultansi multidisiplin di bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
   about: [
-    "PT Metaforma Consultants merupakan perusahaan jasa konsultansi multidisiplin yang berkomitmen menghadirkan solusi profesional dalam bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
-    "Dengan mengintegrasikan kompetensi tenaga ahli dari berbagai disiplin ilmu, kami mengembangkan pendekatan kerja yang sistematis, analitis, dan berorientasi pada kebutuhan klien.",
-    "Kami percaya bahwa setiap proyek membutuhkan lebih dari sekadar perencanaan. Dibutuhkan pemahaman menyeluruh, ketepatan analisis, koordinasi yang efektif, serta komitmen terhadap kualitas hasil pekerjaan.",
-    "Melalui kolaborasi profesional dan pengembangan kompetensi berkelanjutan, Metaforma berupaya menjadi mitra terpercaya dalam mendukung pembangunan yang terencana, efektif, dan berkelanjutan.",
+    "PT. Metaforma Consultans adalah perusahaan jasa konsultansi multidisiplin di bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
+    "Dengan tenaga ahli dari berbagai disiplin ilmu, kami bekerja secara sistematis dan analitis, sesuai kebutuhan klien.",
   ],
   contact: {
     email: "info@id-metaforma.com",
     emailUrl: "mailto:info@id-metaforma.com",
     address,
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+    // Lokasi kantor di Google Maps (PT. Metaforma Consultans)
+    mapsUrl: "https://maps.app.goo.gl/65kL1uk8YgkKfZPi8",
     // Nomor sementara
     whatsappDisplay: "0812-1408-6973",
     whatsappUrl: "https://wa.me/6281214086973",
@@ -48,4 +46,4 @@ export const navItems: NavItem[] = [
   { label: "Kontak", href: "/#kontak", sectionId: "kontak" },
 ];
 
-export const copyright = "© 2026 PT Metaforma Consultants. All rights reserved.";
+export const copyright = "© 2026 PT. Metaforma Consultans. All rights reserved.";

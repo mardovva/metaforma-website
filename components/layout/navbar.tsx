@@ -65,6 +65,9 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  // Beranda paling atas: transparan menyatu dengan hero. Lainnya: putih.
+  const transparent = isHome && !scrolled;
+
   const isActive = (item: NavItem) => {
     if (item.href === "/portofolio") {
       return pathname.startsWith("/portofolio") || (isHome && activeSection === "portofolio");
@@ -86,14 +89,15 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
-          scrolled
-            ? "bg-white/95 shadow-[0_1px_0_rgba(1,65,255,0.08),0_10px_30px_-18px_rgba(8,24,61,0.35)] backdrop-blur-xl"
-            : "bg-white/85 backdrop-blur-md",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500",
+          transparent
+            ? "bg-transparent"
+            : "bg-white shadow-[0_1px_0_rgba(1,65,255,0.08),0_10px_30px_-18px_rgba(8,24,61,0.3)]",
         )}
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-6 lg:h-20">
-          <Link href="/" aria-label={`${site.name} — Beranda`} className="shrink-0">
+          <Link href="/" aria-label={`${site.name} — Beranda`} className="relative shrink-0">
+            {/* Logo asli (latar terang) */}
             <Image
               src="/images/logo/logo-horizontal.png"
               alt={site.name}
@@ -101,7 +105,24 @@ export function Navbar() {
               height={141}
               priority
               sizes="(min-width: 1280px) 276px, 250px"
-              className="h-[28px] w-auto sm:h-9 xl:h-10"
+              className={cn(
+                "h-[28px] w-auto transition-opacity duration-500 sm:h-9 xl:h-10",
+                transparent ? "opacity-0" : "opacity-100",
+              )}
+            />
+            {/* Versi reversed (teks putih, simbol tetap berwarna) untuk di atas foto hero */}
+            <Image
+              src="/images/logo/logo-horizontal-reversed.png"
+              alt=""
+              width={970}
+              height={141}
+              priority
+              aria-hidden
+              sizes="(min-width: 1280px) 276px, 250px"
+              className={cn(
+                "absolute inset-0 h-[28px] w-auto transition-opacity duration-500 sm:h-9 xl:h-10",
+                transparent ? "opacity-100" : "opacity-0",
+              )}
             />
           </Link>
 
@@ -119,7 +140,13 @@ export function Navbar() {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "relative flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors",
-                        active ? "text-brand-700" : "text-ink/80 hover:text-brand-700",
+                        transparent
+                          ? active
+                            ? "text-white"
+                            : "text-white/85 hover:text-white"
+                          : active
+                            ? "text-brand-700"
+                            : "text-ink/80 hover:text-brand-700",
                       )}
                     >
                       {item.label}
@@ -132,7 +159,10 @@ export function Navbar() {
                       {active && (
                         <motion.span
                           layoutId="nav-indicator"
-                          className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-brand-600"
+                          className={cn(
+                            "absolute inset-x-0 -bottom-0.5 h-[2px]",
+                            transparent ? "bg-white" : "bg-brand-600",
+                          )}
                           transition={{ type: "spring", stiffness: 500, damping: 40 }}
                         />
                       )}
@@ -178,7 +208,10 @@ export function Navbar() {
               aria-label="Buka menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="-mr-2 flex h-11 w-11 items-center justify-center text-navy-900 lg:hidden"
+              className={cn(
+                "-mr-2 flex h-11 w-11 items-center justify-center transition-colors lg:hidden",
+                transparent ? "text-white" : "text-navy-900",
+              )}
             >
               <Menu className="h-6 w-6" aria-hidden />
             </button>

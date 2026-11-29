@@ -67,7 +67,7 @@ export function WhyChoose() {
               src="/images/hero/planning.webp"
               alt="Pandangan udara kawasan perkotaan hijau yang terencana"
               fill
-              sizes="100vw"
+              sizes="92vw"
               quality={70}
               className="object-cover"
             />

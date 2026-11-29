@@ -5,7 +5,7 @@ import type { ServiceId } from "./services";
  *  DATA PORTOFOLIO — SUMBER TUNGGAL
  * =====================================================================
  *  Seluruh entri di bawah ini adalah DATA CONTOH (placeholder).
- *  Bukan proyek nyata PT Metaforma Consultants.
+ *  Bukan proyek nyata PT. Metaforma Consultans.
  *
  *  Cara mengganti dengan proyek asli:
  *   1. Letakkan foto proyek di /public/images/portfolio/

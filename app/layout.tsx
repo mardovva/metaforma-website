@@ -21,7 +21,7 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.slogan}`,
+    default: `${site.name} — ${site.tagline}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     "konsultan lingkungan",
     "pengembangan wilayah",
     "konsultan Bandung",
-    "PT Metaforma Consultants",
+    "PT. Metaforma Consultans",
   ],
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: site.name,
-    title: `${site.name} — ${site.slogan}`,
+    title: `${site.name} — ${site.tagline}`,
     description: site.description,
     url: "/",
     images: [
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
         url: "/images/hero/main.webp",
         width: 1672,
         height: 941,
-        alt: "PT Metaforma Consultants — jembatan dan kota yang terencana",
+        alt: "PT. Metaforma Consultans — jembatan dan kota yang terencana",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.slogan}`,
+    title: `${site.name} — ${site.tagline}`,
     description: site.description,
     images: ["/images/hero/main.webp"],
   },
@@ -70,7 +70,6 @@ const jsonLd = {
   "@type": "ProfessionalService",
   name: site.name,
   description: site.description,
-  slogan: site.slogan,
   url: site.url,
   logo: `${site.url}/images/logo/logo-horizontal.png`,
   email: site.contact.email,

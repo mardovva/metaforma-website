@@ -1,4 +1,4 @@
-# PT Metaforma Consultants — Website
+# PT. Metaforma Consultans — Website
 
 Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Motion · Lucide React
 

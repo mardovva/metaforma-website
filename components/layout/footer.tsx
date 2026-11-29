@@ -27,9 +27,6 @@ export function Footer() {
                   className="h-auto w-[240px] sm:w-[280px]"
                 />
               </Link>
-              <p className="mt-6 text-lg font-semibold italic leading-snug text-navy-800">
-                {site.slogan}
-              </p>
             </div>
 
             <nav aria-label="Navigasi footer">

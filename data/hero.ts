@@ -17,10 +17,10 @@ export const HERO_INTERVAL_MS = 6500;
 export const heroSlides: HeroSlide[] = [
   {
     id: "main",
-    label: "PT. METAFORMA CONSULTANTS",
-    navLabel: "PT. Metaforma Consultants",
+    label: "PT. METAFORMA CONSULTANS",
+    navLabel: "PT. Metaforma Consultans",
     description:
-      "Menyediakan layanan konsultansi multidisiplin yang berkomitmen menghadirkan solusi profesional dalam bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
+      "Menyediakan layanan konsultansi multidisiplin dalam bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
     image: "/images/hero/main.webp",
     alt: "Jembatan dan gedung-gedung tinggi di tepi perairan",
     position: "65% 50%",

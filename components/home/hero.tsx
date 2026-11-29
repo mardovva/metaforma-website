@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Pause, Play } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { HERO_INTERVAL_MS, heroSlides } from "@/data/hero";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -20,9 +20,9 @@ export function Hero() {
 
   const [slide, setSlide] = useState<SlideState>({ index: 0, prev: null });
   const [cycle, setCycle] = useState(0); // memicu restart progress
-  const [userPaused, setUserPaused] = useState(false);
   const [inView, setInView] = useState(true);
-  const paused = userPaused || !inView;
+  const paused = !inView;
+
   const { index } = slide;
   const active = heroSlides[index];
 
@@ -76,11 +76,11 @@ export function Hero() {
       ref={sectionRef}
       id="beranda"
       aria-roledescription="carousel"
-      aria-label="Layanan PT Metaforma Consultants"
+      aria-label="Layanan PT. Metaforma Consultans"
       className="relative isolate h-svh min-h-[620px] w-full overflow-hidden bg-navy-950 text-white"
     >
       <h1 className="sr-only">
-        {site.name} — {site.slogan}
+        {site.name} — {site.tagline}
       </h1>
 
       {/* Background slides */}
@@ -118,7 +118,7 @@ export function Hero() {
       {/* Overlay untuk keterbacaan teks */}
       <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-navy-950/85 via-navy-950/50 to-navy-950/10 max-md:bg-navy-950/45" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-2/5 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-navy-950/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-40 bg-gradient-to-b from-navy-950/60 to-transparent" />
 
       {/* Diagonal signature (CSS, bukan bagian foto) */}
       <DiagonalAccent
@@ -170,18 +170,17 @@ export function Hero() {
       {/* Navigasi slide */}
       <div className="absolute inset-x-0 bottom-0 z-10">
         <div className="container-x pb-5 md:pb-8">
-          {/* Mobile: label aktif + kontrol */}
-          <div className="mb-3 flex items-center justify-between md:hidden">
+          {/* Mobile: label slide aktif */}
+          <div className="mb-3 flex items-center md:hidden">
             <p className="text-sm font-semibold text-white">
               <span className="mr-2 text-white/50">
                 {String(index + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
               </span>
               {active.navLabel}
             </p>
-            <PauseButton paused={userPaused} onToggle={() => setUserPaused((p) => !p)} />
           </div>
 
-          <div className="flex items-end gap-6 lg:gap-10">
+          <div>
             <div role="tablist" aria-label="Pilih slide" className="grid flex-1 grid-cols-5 gap-2 sm:gap-4 lg:gap-6">
               {heroSlides.map((s, i) => {
                 const isActive = i === index;
@@ -219,32 +218,18 @@ export function Hero() {
               })}
             </div>
 
-            <div className="hidden shrink-0 items-center gap-3 md:flex">
-              <PauseButton paused={userPaused} onToggle={() => setUserPaused((p) => !p)} />
-              <a
-                href="#tentang"
-                aria-label="Gulir ke bawah"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-navy-900"
-              >
-                <ArrowDown className="h-5 w-5" aria-hidden />
-              </a>
-            </div>
           </div>
         </div>
       </div>
-    </section>
-  );
-}
 
-function PauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={paused ? "Putar slide otomatis" : "Jeda slide otomatis"}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-    </button>
+      {/* Tombol gulir: di sisi kanan layar, sejajar dengan label slide */}
+      <a
+        href="#tentang"
+        aria-label="Gulir ke bawah"
+        className="absolute bottom-6 right-[var(--pad)] z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-navy-900 md:flex"
+      >
+        <ArrowDown className="h-5 w-5" aria-hidden />
+      </a>
+    </section>
   );
 }

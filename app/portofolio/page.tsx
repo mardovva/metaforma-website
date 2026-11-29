@@ -10,7 +10,7 @@ import { PortfolioBrowser } from "@/components/portfolio/portfolio-browser";
 export const metadata: Metadata = {
   title: "Portofolio",
   description:
-    "Rekam jejak pekerjaan PT Metaforma Consultants dalam perencanaan, desain, rekayasa teknik, dan manajemen proyek.",
+    "Rekam jejak pekerjaan PT. Metaforma Consultans dalam perencanaan, desain, rekayasa teknik, dan manajemen proyek.",
   alternates: { canonical: "/portofolio" },
 };
 
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
                 <Info className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-600" aria-hidden />
                 <span>
                   Proyek yang ditampilkan saat ini adalah <strong>data contoh (placeholder)</strong> dan bukan
-                  proyek nyata PT Metaforma Consultants. Data akan diganti dengan proyek asli.
+                  proyek nyata PT. Metaforma Consultans. Data akan diganti dengan proyek asli.
                 </span>
               </p>
             )}
