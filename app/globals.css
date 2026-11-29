@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Corporate Blue / Royal Blue (selaras dengan logo) */
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dde8ff;
+  --color-brand-200: #bdd0ff;
+  --color-brand-300: #8fb0ff;
+  --color-brand-400: #4d7cff;
+  --color-brand-500: #1a55ff;
+  --color-brand-600: #0141ff;
+  --color-brand-700: #0034d1;
+  --color-brand-800: #0a2a9e;
+
+  /* Navy Blue */
+  --color-navy-700: #14306e;
+  --color-navy-800: #0d2352;
+  --color-navy-900: #08183d;
+  --color-navy-950: #050f28;
+
+  /* Light Blue */
+  --color-sky-soft: #f3f7ff;
+  --color-sky-line: #d9e4fb;
+
+  /* Accent Red */
+  --color-accent: #e5171b;
+  --color-accent-bright: #fd0202;
+
+  --color-ink: #0f1b33;
+  --color-muted: #55627d;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-scroll-behavior="smooth"] {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand-600);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero: perlahan memperbesar gambar slide aktif (Ken Burns halus) */
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.hero-zoom {
+  animation: hero-zoom 9s ease-out forwards;
+}
+
+dialog.project-dialog::backdrop {
+  background: rgb(5 15 40 / 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-scroll-behavior="smooth"] { scroll-behavior: auto; }
+  .hero-zoom { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Container: padding responsif yang juga dipakai untuk "bleed" carousel ke tepi layar */
+:root { --pad: 1.25rem; }
+@media (min-width: 640px) { :root { --pad: 2rem; } }
+@media (min-width: 1024px) { :root { --pad: 2.5rem; } }
+
+.container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.bleed-right {
+  margin-right: calc(-1 * (max(0px, (100vw - 80rem) / 2) + var(--pad)));
+}
