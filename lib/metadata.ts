@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 
-/** Gambar pratinjau untuk media sosial (sama dengan hero utama). */
+/**
+ * Gambar pratinjau untuk media sosial dan WhatsApp (logo di atas latar putih, 1200x630).
+ * Memakai PNG karena WebP belum didukung semua platform pratinjau.
+ */
 export const ogImage = {
-  url: "/images/hero/main.webp",
-  width: 1672,
-  height: 941,
-  alt: "PT. Metaforma Consultans — jembatan dan kota yang terencana",
+  url: "/images/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Logo PT. Metaforma Consultans — Planning, Design, Engineering and Management",
 };
 
 /**
