@@ -71,6 +71,11 @@ export function Hero() {
   }, [index, cycle, paused, goTo]);
 
   const ease = [0.16, 1, 0.3, 1] as const;
+  /** Varian masuk: naik dari bawah sambil memudar (tanpa gerak bila pengguna memilih reduced motion). */
+  const fadeUp = (offset: number, duration: number) => ({
+    hidden: { opacity: 0, y: reduce ? 0 : offset },
+    show: { opacity: 1, y: 0, transition: { duration, ease } },
+  });
 
   return (
     <section
@@ -138,38 +143,43 @@ export function Hero() {
               show: { transition: { staggerChildren: reduce ? 0 : 0.12 } },
               exit: { opacity: 0, transition: { duration: reduce ? 0 : 0.35 } },
             }}
-            className="max-w-3xl"
+            className="max-w-4xl"
           >
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: reduce ? 0 : 16 },
-                show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
-              }}
-            >
-              <SectionLabel tone="light">{active.label}</SectionLabel>
+            <motion.div variants={fadeUp(16, 0.7)}>
+              <SectionLabel tone="light" size="lg">
+                {active.label}
+              </SectionLabel>
             </motion.div>
-            <motion.p
-              variants={{
-                hidden: { opacity: 0, y: reduce ? 0 : 28 },
-                show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
-              }}
-              className={cn(
-                "mt-6 max-w-[34ch] text-balance font-semibold leading-[1.12] tracking-tight text-white sm:max-w-[30ch] lg:max-w-[28ch]",
-                active.description.length > 100
-                  ? "text-[1.55rem] sm:text-[2.1rem] lg:text-[2.6rem] xl:text-[2.9rem]"
-                  : "text-[2.1rem] sm:text-[3rem] lg:text-[3.6rem] xl:text-[4rem]",
-              )}
-            >
-              {active.description}
-            </motion.p>
-            {active.href && (
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: reduce ? 0 : 20 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
-                }}
-                className="mt-7 md:mt-9"
+            {"fields" in active ? (
+              <motion.div variants={fadeUp(28, 0.9)} className="mt-6">
+                <p className="max-w-[40ch] text-balance text-base font-medium leading-snug text-white/90 sm:text-lg lg:text-xl">
+                  {active.lead}
+                </p>
+                <p className="mt-3 text-[2rem] font-semibold leading-[1.08] tracking-tight [text-shadow:0_2px_22px_rgba(5,15,40,0.6)] sm:text-[2.7rem] lg:text-[3.3rem] xl:text-[3.6rem]">
+                  {active.fields.map((field, i) => {
+                    const isLast = i === active.fields.length - 1;
+                    return (
+                      <span key={field.text} className="block">
+                        {isLast && <span className="text-white">dan </span>}
+                        <span className={field.color}>
+                          {field.text}
+                          {isLast ? "." : ","}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </p>
+              </motion.div>
+            ) : (
+              <motion.p
+                variants={fadeUp(28, 0.9)}
+                className="mt-6 max-w-[34ch] text-balance text-[2.1rem] font-semibold leading-[1.12] tracking-tight text-white sm:max-w-[30ch] sm:text-[3rem] lg:max-w-[28ch] lg:text-[3.6rem] xl:text-[4rem]"
               >
+                {active.description}
+              </motion.p>
+            )}
+            {active.href && (
+              <motion.div variants={fadeUp(20, 0.8)} className="mt-7 md:mt-9">
                 <Link
                   href={active.href}
                   aria-label={`Pelajari layanan ${active.navLabel}`}

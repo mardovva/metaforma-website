@@ -27,6 +27,8 @@
   /* Accent Red */
   --color-accent: #e5171b;
   --color-accent-bright: #fd0202;
+  /* Merah terang untuk teks di atas latar gelap (aksen asli terlalu pekat di atas foto) */
+  --color-accent-light: #ff5a5d;
 
   --color-ink: #0f1b33;
   --color-muted: #55627d;

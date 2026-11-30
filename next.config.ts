@@ -1,11 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Website statis: semua halaman dibuat saat build ke folder `out/`, lalu disajikan
+  // oleh hosting statis (Cloudflare Pages). Tidak butuh server Node.js.
+  output: "export",
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [60, 70, 75, 80],
+    // Tanpa server, Next.js tidak bisa mengoptimalkan gambar saat runtime.
+    // Gambar di /public sudah dikompres (WebP) sebelum dimasukkan ke project.
+    unoptimized: true,
   },
-  poweredByHeader: false,
 };
 
 export default nextConfig;

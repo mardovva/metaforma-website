@@ -1,11 +1,17 @@
-export type HeroSlide = {
+/** Satu bidang yang disorot pada slide utama: tampil besar dengan warnanya sendiri. */
+export type HeroField = {
+  text: string;
+  /** Kelas warna teks Tailwind: biru dan merah identitas Metaforma, selang-seling */
+  color: string;
+};
+
+type HeroSlideBase = {
   id: string;
-  /** Label kecil di atas deskripsi */
+  /** Label di atas deskripsi */
   label: string;
   /** Teks pada navigasi bawah */
   navLabel: string;
-  description: string;
-  /** Tautan "Learn more" di bawah deskripsi (opsional) */
+  /** Tautan "Pelajari lebih lanjut" di bawah deskripsi (opsional) */
   href?: string;
   image: string;
   alt: string;
@@ -14,6 +20,12 @@ export type HeroSlide = {
   positionMobile: string;
 };
 
+/**
+ * Slide biasa memakai satu kalimat `description`. Slide utama memakai kalimat pembuka kecil (`lead`)
+ * yang diikuti daftar `fields` berukuran besar dan berwarna berbeda-beda.
+ */
+export type HeroSlide = HeroSlideBase & ({ description: string } | { lead: string; fields: HeroField[] });
+
 export const HERO_INTERVAL_MS = 4500;
 
 export const heroSlides: HeroSlide[] = [
@@ -21,8 +33,13 @@ export const heroSlides: HeroSlide[] = [
     id: "main",
     label: "PT. METAFORMA CONSULTANS",
     navLabel: "PT. Metaforma Consultans",
-    description:
-      "Menyediakan layanan konsultansi multidisiplin dalam bidang perencanaan, rekayasa teknik, lingkungan, dan pengembangan wilayah.",
+    lead: "Menyediakan layanan konsultansi multidisiplin dalam bidang",
+    fields: [
+      { text: "Perencanaan", color: "text-brand-300" },
+      { text: "Rekayasa Teknik", color: "text-accent-light" },
+      { text: "Lingkungan", color: "text-brand-300" },
+      { text: "Pengembangan Wilayah", color: "text-accent-light" },
+    ],
     image: "/images/hero/main.webp",
     alt: "Jembatan dan gedung-gedung tinggi di tepi perairan",
     position: "65% 50%",
